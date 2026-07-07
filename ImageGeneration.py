@@ -1,0 +1,17 @@
+import torch
+from diffusers import StableDiffusionPipeline
+import matplotlib.pyplot as plt
+model_id = "runwayml/stable-diffusion-v1-5"
+pipe = StableDiffusionPipeline.from_pretrained(
+    model_id
+    )  
+prompt = [
+    "A city surrounded with beautiful gardens",
+    "A child boy play with god",
+    "A Farmer is cultivate crop"
+]
+result = pipe(prompt).images[0]
+plt.figure(figsize=(8,6 ))
+plt.axis("off")
+plt.imshow(result)
+plt.show() 
